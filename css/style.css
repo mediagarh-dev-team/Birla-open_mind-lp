@@ -1,0 +1,1425 @@
+/* ========== Variables ========== */
+:root {
+  --gold: #d6a642;
+  --light-blue: #dce4f0;
+  --navy: #0d223a;
+  --red: #a92b31;
+  --slate: #51607a;
+  --blue: #0f3550;
+  --cream: #f6f1e8;
+  --dark-navy: #0a1a2e;
+  --orange: #ec4f29;
+  --white: #ffffff;
+
+  --font-heading: "Schibsted Grotesk";
+  --font-body: "Lato";
+  --font-alt: "Mulish";
+
+  --frame: 10px;
+  --marquee-height: 52px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+.act-container {
+  max-width: 1600px;
+}
+
+.bg-dark-color {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ========== Hero ========== */
+.hero-wrap {
+  padding: var(--frame);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 540px;
+  height: calc(100vh - var(--marquee-height) - (var(--frame) * 2));
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--dark-navy);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+      rgba(6, 18, 31, 0.92) 0%,
+      rgba(10, 26, 46, 0.7) 45%,
+      rgba(13, 34, 58, 0.28) 75%,
+      rgba(13, 34, 58, 0.1) 100%);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 24px clamp(16px, 6.2vw, 140px) clamp(32px, 5vw, 96px);
+}
+
+.hero-logo {
+  display: inline-block;
+}
+
+.hero-logo img {
+  display: block;
+  width: clamp(110px, 7.4vw, 160px);
+  height: auto;
+  color: var(--white);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  margin-bottom: 18px;
+  color: var(--gold);
+  font-size: clamp(0.75rem, 0.85vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-tags li:not(:last-child)::after {
+  content: "|";
+  margin: 0 12px;
+  color: var(--slate);
+}
+
+.hero-title {
+  margin-bottom: 20px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-title span {
+  color: var(--gold);
+}
+
+.hero-text {
+  max-width: 46em;
+  margin-bottom: 30px;
+  color: var(--light-blue);
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* ========== Buttons (single, no border) ========== */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 6px 6px 20px;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+
+.hero-btn i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--white);
+  transition: background-color 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-btn-light {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.hero-btn-light i {
+  background: var(--red);
+}
+
+.hero-btn-light:hover i {
+  background: var(--orange);
+}
+
+.hero-btn-dark {
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+}
+
+.hero-btn-dark-img {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-btn-dark:hover {
+  background: var(--blue);
+}
+
+/* Sirf keyboard users ke liye focus indicator */
+.hero-btn:focus-visible,
+.side-tab:focus-visible,
+.form-submit:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ========== Marquee ========== */
+.marquee-section {
+  display: flex;
+  align-items: center;
+  height: var(--marquee-height);
+  background: var(--navy);
+}
+
+.marquee-swiper {
+  width: 100%;
+}
+
+.marquee-swiper .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+.marquee-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  width: auto;
+  padding-right: 56px;
+  color: #fff;
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.marquee-swiper .swiper-slide h2 {
+  font-size: 0.95rem !important;
+  margin: 0;
+}
+
+.marquee-swiper .swiper-slide::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 14px;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  outline: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ========== Side Tab ========== */
+.side-tab {
+  position: static;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  padding: 22px 12px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  transform: none;
+  transition: background-color 0.3s;
+}
+
+.side-tab:hover {
+  background: var(--orange);
+}
+
+/* ========== Sticky Side Group (Fill the Form + WhatsApp + Call) ========== */
+.side-group {
+  position: fixed;
+  right: 0;
+  top: 48%;
+  transform: translateY(-50%);
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* WhatsApp and Call round buttons */
+.side-fab {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50% 0 0 50%;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    width 0.25s,
+    background-color 0.25s,
+    transform 0.25s;
+}
+
+.side-fab:hover {
+  width: 50px;
+  transform: scale(1.08);
+  color: #fff;
+}
+
+.side-fab--whatsapp {
+  background: #25d366;
+}
+
+.side-fab--whatsapp:hover {
+  background: #1ebe5c;
+}
+
+.side-fab--call {
+  background: var(--blue);
+}
+
+.side-fab--call:hover {
+  background: var(--navy);
+}
+
+/* ========== Learning Stages ========== */
+.stages-section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--cream);
+}
+
+.stages-container {
+  max-width: 1320px;
+}
+
+.stages-head {
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+.section-title {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 800;
+}
+
+.section-title span {
+  color: var(--red);
+  font-weight: 400;
+}
+
+.section-text {
+  margin: 0;
+  color: var(--slate);
+  font-family: var(--font-alt);
+  line-height: 1.7;
+}
+
+/* Default: simple card (mobile, tablet, touch devices) */
+.stages-grid {
+  row-gap: 24px;
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--white);
+  text-align: center;
+}
+
+.stage-content {
+  flex: 1;
+  padding: 24px 18px;
+}
+
+.stage-name {
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.stage-desc {
+  margin: 0;
+  color: var(--slate);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.stage-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(145deg, var(--blue), var(--navy));
+}
+
+.stage-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========== Why Choose ========== */
+.why-section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(48px, 6vw, 96px) 0;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+/* White background ke upar image layer */
+.why-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/Frame\ 9.webp") center / cover no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.why-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.why-head .section-title {
+  margin-bottom: 14px;
+}
+
+.why-swiper {
+  width: min(400px, 100%);
+  overflow: visible;
+}
+
+.why-card {
+  position: relative;
+  height: 100%;
+  padding: 14px 14px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 211, 232, 0.6);
+  background: #fff;
+  box-shadow:
+    0 20px 24px -4px rgba(200, 195, 187, 0.08),
+    0 8px 8px -4px rgba(200, 195, 187, 0.03);
+}
+
+/* Inactive cards par shade */
+.why-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(13, 34, 58, 0.3);
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.why-swiper .swiper-slide-active .why-card::after {
+  opacity: 0;
+}
+
+.why-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  background: var(--light-blue);
+}
+
+.why-count {
+  display: inline-block;
+  margin: 14px 0 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(169, 43, 49, 0.1);
+  color: var(--red);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.why-name {
+  margin-bottom: 16px;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.why-desc {
+  margin: 0px;
+  color: var(--slate);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+}
+
+.why-controls {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.why-arrow {
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.why-arrow:hover {
+  color: var(--red);
+}
+
+.why-arrow:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+.why-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.why-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--slate);
+  opacity: 0.35;
+}
+
+.why-dot.active {
+  background: var(--red);
+  opacity: 1;
+}
+
+/* ========== Curriculum Extension (mobile: image, phir content) ========== */
+.curri-section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--cream);
+}
+
+.curri-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.curri-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.curri-panel {
+  padding: 18px 18px 20px;
+  color: var(--white);
+}
+
+.curri-tag {
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-family: var(--font-alt);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.curri-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.curri-desc {
+  margin: 0;
+  padding-top: 12px;
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.curri-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--white);
+  font-family: var(--font-alt);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.curri-link:hover {
+  color: var(--gold);
+}
+
+/* Mobile par + button nahi chahiye */
+.curri-toggle {
+  display: none;
+}
+
+/* ========== New-Age Technology (mobile: navy background, image + text card) ========== */
+.tech-section {
+  padding: clamp(48px, 6vw, 80px) 0;
+  background: linear-gradient(180deg, #0a1a2e 0%, #0f2840 100%);
+}
+
+.tech-head {
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+.tech-title {
+  margin-bottom: 14px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+}
+
+.tech-title span {
+  font-weight: 400;
+}
+
+.tech-text {
+  margin: 0;
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+}
+
+.tech-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.tech-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--blue);
+}
+
+.tech-name {
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--navy);
+  font-family: var(--font-alt);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ========== Activities (mobile: simple card, image + content) ========== */
+.act-section {
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: 48px;
+  background: var(--white);
+}
+
+.act-head {
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+.act-eyebrow {
+  margin-bottom: 8px;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.act-head .section-title {
+  margin-bottom: 12px;
+}
+
+.act-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 0;
+}
+
+.act-item {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 6px 22px rgba(13, 34, 58, 0.12);
+  text-align: center;
+}
+
+.act-letter,
+.act-banner {
+  display: none;
+}
+
+.act-photo {
+  width: 120%;
+  max-width: none;
+  margin: -5.5% 0 -13% -10%;
+  background: none;
+  clip-path: inset(0 0 17.5% 0);
+}
+
+.act-name {
+  margin: 0;
+  padding: 16px 16px 6px;
+  color: var(--orange);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.act-desc {
+  margin: 0;
+  padding: 0 16px 18px;
+  color: var(--slate);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ========== Admission Process (mobile: simple cards) ========== */
+.admission-section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.admission-head {
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+
+.admission-eyebrow {
+  margin-bottom: 8px;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admission-btn {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.admission-btn i {
+  background: var(--red);
+}
+
+.admission-btn:hover i {
+  background: var(--orange);
+}
+
+.step-card {
+  height: 100%;
+  padding: 24px 22px 28px;
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #183150 0%, var(--dark-navy) 100%);
+  color: var(--white);
+}
+
+.step-4 .step-card {
+  border-top-color: var(--red);
+  background: var(--red);
+}
+
+/* Outline wale numbers */
+.step-number {
+  display: block;
+  margin-bottom: 12px;
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step-name {
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.step-desc {
+  margin: 0;
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ========== FAQs ========== */
+.faq-section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--cream);
+}
+
+/* Container width 860px (Bootstrap ke side padding ke saath content 860px) */
+.faq-section .faq-container {
+  max-width: calc(860px + var(--bs-gutter-x, 1.5rem));
+}
+
+.faq-head {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+/* admission-eyebrow yahan bhi, taaki FAQ akele bhi chale */
+.faq-head .admission-eyebrow {
+  margin-bottom: 8px;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-accordion .accordion-item {
+  border: 1px solid rgba(13, 34, 58, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Khula hua item: red border */
+.faq-accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+  border-color: var(--red);
+  box-shadow: 0 10px 24px rgba(169, 43, 49, 0.08);
+}
+
+.faq-accordion .accordion-button {
+  gap: 16px;
+  padding: 18px 20px 18px 24px;
+  background: var(--white);
+  box-shadow: none;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.faq-accordion .accordion-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.faq-number {
+  flex: 0 0 24px;
+  color: var(--red);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Bootstrap ke arrow ki jagah + / - */
+.faq-accordion .accordion-button::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(169, 43, 49, 0.12);
+  color: var(--red);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed)::after {
+  content: "\2212";
+  background: var(--red);
+  color: var(--white);
+  transform: none;
+}
+
+.faq-accordion .accordion-body {
+  padding: 0 64px 24px;
+  color: var(--slate);
+  font-family: var(--font-alt);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Buttons par koi border nahi (hero + CTA dono) */
+.hero-btn,
+.hero-btn-dark {
+  border: 0;
+  box-shadow: none;
+}
+
+/* ========== CTA ========== */
+.cta-section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--white);
+}
+
+.cta-section .cta-container {
+  max-width: 1320px;
+}
+
+.cta-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 480px;
+  padding: 56px 24px 80px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--dark-navy) 0%, #143055 100%);
+  text-align: center;
+}
+
+/* Card ke bottom wali cutout image */
+.cta-cutout {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 100%;
+  height: auto;
+  /* poori image dikhe, side se na kate */
+  max-height: 65%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  margin-bottom: 16px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cta-title {
+  margin-bottom: 20px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cta-title span {
+  color: var(--gold);
+}
+
+.cta-text {
+  max-width: 460px;
+  margin: 0 auto 36px;
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+  line-height: 1.6;
+}
+
+.cta-btn-light i,
+.cta-btn-light:hover i {
+  background: var(--navy);
+}
+
+.cta-section .hero-btn-dark {
+  background: rgba(81, 96, 122, 0.85);
+}
+
+.cta-section .hero-btn-dark:hover {
+  background: var(--blue);
+}
+
+/* ========== Footer ========== */
+.site-footer {
+  padding: 28px 0;
+  background: var(--dark-navy);
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+  text-align: center;
+}
+
+.footer-copy {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.footer-credit {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* ========== Lead Form Card ========== */
+.lead-card {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 24px 60px rgba(10, 26, 46, 0.35);
+  text-align: left;
+}
+
+/* Navy header */
+.lead-head {
+  padding: 20px 56px 18px 24px;
+  border-bottom: 4px solid var(--gold);
+  background: linear-gradient(135deg, var(--dark-navy) 0%, #173a5e 100%);
+}
+
+.lead-eyebrow {
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lead-title {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.lead-title span {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.lead-sub {
+  margin: 6px 0 0;
+  color: var(--light-blue);
+  font-family: var(--font-alt);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.lead-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 0.85rem;
+  transition: background-color 0.3s;
+}
+
+.lead-close:hover {
+  background: var(--red);
+}
+
+.lead-body {
+  padding: 20px 24px 18px;
+}
+
+.lead-field {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+/* Field ke andar icon */
+.lead-field>i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--slate);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: color 0.2s;
+}
+
+.lead-field:focus-within>i {
+  color: var(--red);
+}
+
+.lead-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 8px 14px 8px 42px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: #f3f5f9;
+  color: var(--navy);
+  font-family: var(--font-alt);
+  font-size: 1rem;
+  /* 16px: iPhone par zoom nahi hoga */
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.lead-input::placeholder {
+  color: var(--slate);
+}
+
+select.lead-input {
+  padding-right: 36px;
+  text-overflow: ellipsis;
+}
+
+.lead-input:focus {
+  border-color: var(--red);
+  outline: 0;
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px rgba(169, 43, 49, 0.12);
+}
+
+.lead-hp {
+  position: absolute;
+  left: -9999px;
+}
+
+.lead-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 14px;
+  padding: 6px 6px 6px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  transition: background-color 0.3s;
+}
+
+.lead-submit::after {
+  content: "\2192";
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--red);
+}
+
+.lead-submit:hover {
+  background: #8f2228;
+}
+
+.lead-submit:focus-visible,
+.lead-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.lead-submit:disabled {
+  opacity: 0.6;
+}
+
+.lead-status {
+  margin: 8px 0 0;
+  color: var(--red);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.lead-status:empty {
+  display: none;
+}
+
+.lead-note {
+  margin: 10px 0 0;
+  color: var(--slate);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.lead-panel {
+  display: none;
+}
+
+/* ========== Mobile / Tablet: form hero section me (sticky nahi) ========== */
+.lead-slot {
+  max-width: 440px;
+  margin: 28px auto 0;
+}
+
+@media (max-width: 991.98px) {
+  .side-tab {
+    display: none;
+  }
+
+  /* On mobile/tablet only FABs show; reposition group to mid-right */
+  .side-group {
+    top: auto;
+    bottom: 80px;
+    transform: none;
+  }
+}
+
+/* ========== Desktop: right side se aane wala form ========== */
+@media (min-width: 992px) {
+  .lead-slot {
+    display: none;
+  }
+
+  .lead-panel {
+    position: fixed;
+    top: 50%;
+    right: 58px;
+    z-index: 1040;
+    display: block;
+    width: 390px;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    border-radius: 18px;
+    visibility: hidden;
+    transform: translate(calc(100% + 70px), -50%);
+    transition:
+      transform 0.5s ease,
+      visibility 0s 0.5s;
+  }
+
+  .lead-panel.is-open {
+    visibility: visible;
+    transform: translate(0, -50%);
+    transition: transform 0.5s ease;
+  }
+
+  .lead-panel .lead-card {
+    box-shadow: none;
+  }
+
+  .lead-close {
+    display: grid;
+  }
+}
+
+/* Kam height wali laptop screen par form compact */
+@media (min-width: 992px) and (max-height: 760px) {
+  .lead-panel .lead-head {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .lead-panel .lead-sub {
+    display: none;
+  }
+
+  .lead-panel .lead-body {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .lead-panel .lead-field {
+    margin-bottom: 7px;
+  }
+
+  .lead-panel .lead-input {
+    height: 40px;
+  }
+
+  .lead-panel .lead-submit {
+    margin-top: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .lead-panel .lead-note {
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-panel {
+    transition: none !important;
+  }
+}
+
+/* ========== Form spacing aur font size ========== */
+.lead-body {
+  padding: 24px 28px 20px;
+}
+
+.lead-field {
+  margin-bottom: 16px;
+}
+
+/* Stream sirf Class XI chunne par dikhe */
+.lead-field[hidden],
+.lead-field:has(select:disabled) {
+  display: none;
+}
+
+.lead-title {
+  font-size: 1.3rem;
+}
+
+.lead-eyebrow {
+  font-size: 0.65rem;
+}
+
+.lead-input {
+  height: 44px;
+}
+
+.lead-submit {
+  margin-top: 20px;
+  font-size: 0.92rem;
+}
+
+.lead-note {
+  margin-top: 14px;
+  font-size: 0.7rem;
+}
+
+@media (min-width: 992px) {
+  .lead-input {
+    font-size: 0.875rem;
+  }
+}
+
+/* Kam height wali laptop screen */
+@media (min-width: 992px) and (max-height: 760px) {
+  .lead-panel .lead-head {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .lead-panel .lead-body {
+    padding: 18px 28px 14px;
+  }
+
+  .lead-panel .lead-field {
+    margin-bottom: 13px;
+  }
+
+  .lead-panel .lead-input {
+    height: 39px;
+  }
+
+  .lead-panel .lead-submit {
+    margin-top: 16px;
+  }
+
+  .lead-panel .lead-note {
+    margin-top: 10px;
+  }
+}
+
+/* Panel / slot behaviour — apni existing .lead-card styling ke saath add karo */
+
+.lead-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lead-field.is-hidden {
+  display: none !important;
+}
+
+.lead-status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  min-height: 1em;
+}
+
+.lead-status.is-success {
+  color: #1a7f37;
+}
+
+.lead-status.is-error {
+  color: #b42318;
+}
+
+.lead-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

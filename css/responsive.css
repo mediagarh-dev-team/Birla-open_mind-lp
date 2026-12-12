@@ -1,0 +1,595 @@
+/* ========== Tablet ========== */
+@media (max-width: 991.98px) {
+  .hero {
+    height: auto;
+    min-height: calc(100svh - var(--marquee-height) - (var(--frame) * 2));
+  }
+
+  .hero-logo {
+    margin-left: 0;
+  }
+
+  .hero-container {
+    padding: 20px 32px 40px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(0deg,
+        rgba(10, 26, 46, 0.94) 0%,
+        rgba(10, 26, 46, 0.7) 55%,
+        rgba(10, 26, 46, 0.35) 100%);
+  }
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 575.98px) {
+  :root {
+    --frame: 6px;
+    --marquee-height: 46px;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero {
+    min-height: max(560px,
+        calc(100svh - var(--marquee-height) - (var(--frame) * 2)));
+  }
+
+  .hero-container {
+    padding: 16px 20px 28px;
+  }
+
+  .hero-tags li:not(:last-child)::after {
+    margin: 0 8px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+
+  .marquee-swiper .swiper-slide {
+    padding-right: 36px;
+    font-size: 0.85rem;
+  }
+
+  .marquee-swiper .swiper-slide h2 {
+    padding-right: 36px;
+    font-size: 0.85rem !important;
+  }
+
+  /* Mobile par side tab content ko cover na kare — tab is hidden on mobile, FABs handled by side-group */
+}
+
+@media (min-width: 992px) and (hover: hover) {
+  .stages-grid {
+    --bs-gutter-x: 0;
+    row-gap: 0;
+    border-radius: 40px 40px 0 0;
+    overflow: hidden;
+  }
+
+  .stage-card {
+    --panel: 160px;
+    position: relative;
+    height: 650px;
+    border-radius: 0;
+    background: var(--navy);
+  }
+
+  .stage-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: var(--panel);
+    padding-top: 36px;
+  }
+
+  .stage-name {
+    color: var(--white);
+    transition: color 0.4s;
+  }
+
+  .stage-desc {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.4s,
+      transform 0.4s;
+  }
+
+  .stage-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    transition: transform 0.5s ease;
+  }
+
+  /* Image par upar se navy shade taaki title saaf dikhe */
+  .stage-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(13, 34, 58, 0.9) 0%,
+        rgba(13, 34, 58, 0.15) 55%,
+        rgba(13, 34, 58, 0.35) 100%);
+    transition: opacity 0.4s;
+  }
+
+  /* White panel */
+  .stage-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--white);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .stage-card:hover .stage-content::before,
+  .stage-card:focus-visible .stage-content::before {
+    opacity: 1;
+  }
+
+  .stage-card:hover .stage-name,
+  .stage-card:focus-visible .stage-name {
+    color: var(--navy);
+  }
+
+  .stage-card:hover .stage-desc,
+  .stage-card:focus-visible .stage-desc {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stage-card:hover .stage-media,
+  .stage-card:focus-visible .stage-media {
+    transform: translateY(var(--panel));
+  }
+
+  .stage-card:hover .stage-media::after,
+  .stage-card:focus-visible .stage-media::after {
+    opacity: 0;
+  }
+}
+
+/* Chhote desktop par text 160px me fit nahi hota */
+@media (min-width: 992px) and (max-width: 1199.98px) and (hover: hover) {
+  .stage-card {
+    --panel: 210px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .why-swiper {
+    width: 100%;
+    overflow: hidden;
+    padding: 4px 4px 20px;
+  }
+
+  .why-swiper .swiper-slide {
+    height: auto;
+    transform: none !important;
+    /* card seedha: x = 0, y = 0, no rotate */
+  }
+
+  .why-card {
+    box-shadow: 0 4px 14px rgba(13, 34, 58, 0.12);
+  }
+
+  .why-card::after {
+    display: none;
+  }
+
+  .why-name {
+    font-size: 1.25rem;
+  }
+
+  .why-controls {
+    margin-top: 12px;
+  }
+}
+
+/* ========== Stages: Mobile card (pehle image, phir content) ========== */
+@media (max-width: 575.98px) {
+  .stage-media {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .stage-name {
+    font-size: 1.1rem;
+  }
+
+  .stage-content {
+    padding: 18px 16px 20px;
+  }
+
+  .faq-accordion .accordion-button {
+    gap: 10px;
+    padding: 16px 14px;
+    font-size: 0.95rem;
+  }
+
+  .faq-accordion .accordion-button::after {
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    font-size: 1.2rem;
+  }
+
+  .faq-accordion .accordion-body {
+    padding: 0 16px 18px 48px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ========== Curriculum: tablet + desktop (+ button animation) ========== */
+@media (min-width: 768px) {
+  .curri-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 13 / 18;
+    height: auto;
+  }
+
+  .curri-img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .curri-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 78%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 12px 16px;
+    border-radius: 0 0 0 12px;
+    background: rgba(13, 34, 58, 0.95);
+  }
+
+  .curri-tag,
+  .curri-name {
+    padding-right: 28px;
+  }
+
+  .curri-name {
+    font-size: 1.1rem;
+  }
+
+  .curri-toggle {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font-size: 1.05rem;
+  }
+
+  .curri-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+  }
+
+  .curri-toggle i {
+    transition: transform 0.35s;
+  }
+
+  .curri-card.is-open .curri-toggle i {
+    transform: rotate(180deg);
+  }
+
+  /* Smooth khulne wala animation */
+  .curri-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.45s ease,
+      opacity 0.35s ease,
+      visibility 0.45s;
+  }
+
+  .curri-more-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .curri-card.is-open .curri-more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .curri-link {
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .curri-more,
+  .curri-toggle i {
+    transition: none !important;
+  }
+}
+
+/* ========== Admission: desktop step (seedhi) design ========== */
+@media (min-width: 992px) {
+
+  /* Cards flush bottom, jaise design me */
+  .admission-section {
+    padding-bottom: 0;
+  }
+
+  .steps-row {
+    align-items: flex-end;
+  }
+
+  .step-col {
+    position: relative;
+  }
+
+  .step-card {
+    height: auto;
+    min-height: 270px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .step-2 .step-card {
+    min-height: 320px;
+  }
+
+  .step-3 .step-card {
+    min-height: 370px;
+  }
+
+  .step-4 .step-card {
+    min-height: 420px;
+  }
+
+  .step-number {
+    font-size: clamp(3.5rem, 5vw, 5rem);
+  }
+
+  .step-bird {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    width: 64px;
+    height: auto;
+  }
+}
+
+/* ========== CTA: Tablet ========== */
+@media (max-width: 991.98px) {
+  .cta-card {
+    min-height: 0;
+    padding: 44px 24px 200px;
+  }
+
+  .cta-cutout {
+    height: 190px;
+    max-height: none;
+  }
+}
+
+/* ========== CTA: Mobile ========== */
+@media (max-width: 575.98px) {
+  .step-number {
+    font-size: 64px;
+  }
+
+  .cta-card {
+    padding: 32px 18px 150px;
+    border-radius: 14px;
+  }
+
+  .cta-cutout {
+    height: 140px;
+  }
+
+  .cta-text {
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+
+  .site-footer {
+    padding: 22px 0;
+  }
+}
+
+/* ========== Technology: Desktop (design jaisa) ========== */
+@media (min-width: 992px) {
+  .tech-section {
+    --tech-card-h: clamp(170px, 13vw, 210px);
+    --tech-bottom: 24px;
+    --tech-white: calc(var(--tech-bottom) + var(--tech-card-h) * 0.36);
+
+    padding-bottom: var(--tech-bottom);
+    /* Upar navy shade, neeche white */
+    background:
+      linear-gradient(var(--white), var(--white)) bottom / 100% var(--tech-white) no-repeat,
+      linear-gradient(180deg, #0a1a2e 0%, #0f2840 100%);
+  }
+
+  .tech-row {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .tech-card {
+    position: relative;
+    height: var(--tech-card-h);
+    border-radius: 0;
+    background: var(--blue);
+  }
+
+  .tech-card img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .tech-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(10, 26, 46, 0) 45%,
+        rgba(10, 26, 46, 0.65) 100%);
+  }
+
+  .tech-name {
+    position: absolute;
+    left: 0;
+    bottom: 16px;
+    z-index: 1;
+    max-width: 100%;
+    padding: 9px 14px;
+    border-left: 3px solid var(--light-blue);
+    background: var(--blue);
+    color: var(--white);
+    font-size: 0.85rem;
+    text-align: left;
+  }
+}
+
+/* ========== Activities: Tablet ========== */
+@media (min-width: 576px) {
+  .act-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .act-banner {
+    display: none;
+  }
+}
+
+/* Full width image sirf 992px se upar */
+@media (min-width: 992px) {
+  .act-section {
+    padding-bottom: 0;
+  }
+
+  .act-list {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: clamp(32px, 3vw, 56px);
+  }
+
+  .act-banner {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 36vw, 300px);
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+}
+
+/* ========== Activities: Desktop BIRLA design (mouse wale devices) ========== */
+@media (min-width: 992px) and (hover: hover) {
+  .act-list {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+
+  .act-item {
+    position: relative;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  .act-letter {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0 6px;
+  }
+
+  .act-shape {
+    fill: var(--navy);
+  }
+
+  .act-fill {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .act-item:hover .act-fill,
+  .act-item:focus-visible .act-fill {
+    opacity: 1;
+  }
+
+  /* Letters ke beech wali white patti, jisme text hai */
+  .act-content {
+    position: absolute;
+    top: 33%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 34%;
+    padding: 0 12px;
+    background: var(--white);
+  }
+
+  .act-photo {
+    display: none;
+  }
+
+  .act-name {
+    padding: 0 0 6px;
+    color: var(--navy);
+    font-size: clamp(1rem, 1.3vw, 1.3rem);
+    transition: color 0.3s;
+  }
+
+  .act-item:hover .act-name,
+  .act-item:focus-visible .act-name {
+    color: var(--orange);
+  }
+
+  .act-desc {
+    padding: 0;
+    font-size: clamp(0.75rem, 0.95vw, 0.95rem);
+    line-height: 1.45;
+  }
+
+  .act-item:focus-visible {
+    outline: 2px solid var(--gold);
+  }
+}
+
+/* Chhote desktop par text ke liye patti thodi badi */
+@media (min-width: 992px) and (max-width: 1199.98px) and (hover: hover) {
+  .act-content {
+    top: 30%;
+    height: 40%;
+    padding: 0 8px;
+  }
+}
