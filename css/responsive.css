@@ -206,7 +206,6 @@
 @media (max-width: 575.98px) {
   .stage-media {
     order: -1;
-    aspect-ratio: 16 / 9;
   }
 
   .stage-name {
